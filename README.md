@@ -1,6 +1,6 @@
 # portento_mobprog
 
-## Lab Activity 1: Discussion
+## Lab Activity 2: Discussion
 
 ### How I Integrated the Image in `newsfeed_card.dart` and Made It Dynamic
 
