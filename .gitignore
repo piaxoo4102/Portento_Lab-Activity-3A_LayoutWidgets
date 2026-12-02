@@ -48,3 +48,4 @@ app.*.map.json
 .widget_preview/
 `n# Bundled JDK (do not commit)
 lib/widgets/oracleJdk-27/
+lib/widgets/oracleJdk-27/
