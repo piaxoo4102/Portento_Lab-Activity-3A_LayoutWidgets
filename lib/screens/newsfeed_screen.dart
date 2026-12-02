@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:portento_mobprog/widgets/newsfeed_card.dart';
+import 'package:portento_mobprog/widgets/post_card.dart';
 class NewsfeedScreen extends StatelessWidget {
  const NewsfeedScreen({super.key});
  @override

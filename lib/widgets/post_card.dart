@@ -1,7 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portento_mobprog/constants.dart';
-import 'package:portento_mobprog/widgets/action_buttons.dart';
 import 'package:portento_mobprog/widgets/custom_text.dart';
 
 class NewsfeedCard extends StatelessWidget {
@@ -120,8 +119,20 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                LikeButton(initialLikes: numOfLikes),
-                CommentButton(onPressed: () {}),
+                _LikeButton(initialLikes: numOfLikes),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: Icon(
+                    Icons.chat_bubble_outline,
+                    color: fbDarkPrimary,
+                    size: ScreenUtil().setSp(18),
+                  ),
+                  label: CustomText(
+                    text: 'Comment',
+                    fontSize: ScreenUtil().setSp(12),
+                    color: fbDarkPrimary,
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: () {},
                   icon: Icon(
@@ -140,10 +151,7 @@ class NewsfeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
             Row(
               children: [
-                _buildUserAvatar(
-                  imagePath: commentAvatar,
-                  radius: 14,
-                ),
+                _buildUserAvatar(imagePath: commentAvatar, radius: 14),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
@@ -152,7 +160,9 @@ class NewsfeedCard extends StatelessWidget {
                     height: ScreenUtil().setHeight(28),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(ScreenUtil().setSp(14)),
+                      borderRadius: BorderRadius.circular(
+                        ScreenUtil().setSp(14),
+                      ),
                     ),
                     child: CustomText(
                       text: 'Write a comment...',
@@ -172,6 +182,42 @@ class NewsfeedCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LikeButton extends StatefulWidget {
+  const _LikeButton({required this.initialLikes});
+
+  final int initialLikes;
+
+  @override
+  State<_LikeButton> createState() => _LikeButtonState();
+}
+
+class _LikeButtonState extends State<_LikeButton> {
+  late int likes = widget.initialLikes;
+  bool isLiked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: () {
+        setState(() {
+          isLiked = !isLiked;
+          likes += isLiked ? 1 : -1;
+        });
+      },
+      icon: Icon(
+        isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+        color: isLiked ? fbDarkPrimary : Colors.grey,
+        size: ScreenUtil().setSp(18),
+      ),
+      label: CustomText(
+        text: '$likes',
+        fontSize: ScreenUtil().setSp(12),
+        color: isLiked ? fbDarkPrimary : Colors.grey,
       ),
     );
   }

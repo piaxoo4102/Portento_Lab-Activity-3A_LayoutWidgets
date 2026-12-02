@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:portento_mobprog/widgets/notification_widget.dart';
+import 'package:portento_mobprog/widgets/custom_info.dart';
 class NotificationScreen extends StatelessWidget {
  const NotificationScreen({super.key});
  @override
